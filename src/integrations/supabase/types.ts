@@ -25,6 +25,7 @@ export type Database = {
           subscriber_email: string
           subscriber_name: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           connection_id?: string | null
           created_at?: string
@@ -120,6 +122,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           contact: string
           created_at?: string
@@ -142,6 +145,7 @@ export type Database = {
           connection_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_key: string
           connection_id: string
@@ -172,6 +176,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key?: string | null
           created_at?: string
@@ -200,6 +205,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           batch_size?: number
           id?: string
@@ -224,6 +230,7 @@ export type Database = {
           linked_at: string | null
           new_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -257,6 +264,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           failed_count?: number
@@ -309,6 +317,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -344,8 +353,9 @@ export type Database = {
           status: string
           updated_at: string
           user_id: string
-          variables: Json
+          variables: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           body: string
@@ -360,7 +370,7 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Update: {
           batch_id?: string
@@ -376,7 +386,7 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Relationships: [
           {
