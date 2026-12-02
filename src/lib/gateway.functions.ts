@@ -39,12 +39,13 @@ const NOT_FOUND = "الخدمة غير موجودة";
 type AuthedClient = SupabaseClient<Database>;
 
 async function loadSettings(supabase: AuthedClient, userId: string): Promise<GatewaySettings> {
-  let { data: prefs, error } = await supabase
+  const { data: initialPrefs, error } = await supabase
     .from("gateway_settings")
     .select("batch_size, max_retries, updated_at")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) throw error;
+  let prefs = initialPrefs;
   if (!prefs) {
     const inserted = await supabase
       .from("gateway_settings")

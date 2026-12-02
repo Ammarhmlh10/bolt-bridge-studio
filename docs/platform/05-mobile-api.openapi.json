@@ -1,0 +1,1048 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "هدهد الفواتير — واجهة الهاتف الحالية",
+    "version": "1.0.0-baseline",
+    "description": "خط أساس من مراجعة الشفرة بتاريخ 2 ديسمبر 2026. المقترحات الإدارية والحصص ومنع التكرار لا تُعرض كوظائف منفذة. ملفات المتطلبات المصاحبة تحدد توسعات الإنتاج."
+  },
+  "servers": [
+    {
+      "url": "/api/public/v1",
+      "description": "عنوان نسبي على أصل المنصة؛ اضبط أصل الإنتاج في تطبيق الهاتف."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "فحص حياة الخدمة",
+        "description": "",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "options": {
+        "operationId": "preflightHealth",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    },
+    "/templates": {
+      "get": {
+        "operationId": "listTemplates",
+        "summary": "قوالب المستخدم الحالي",
+        "description": "",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "operationId": "preflightTemplates",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    },
+    "/documents/parse": {
+      "post": {
+        "operationId": "parseDocument",
+        "summary": "معاينة مستند دون تخزين الأصل",
+        "description": "أول ورقة Excel فقط حالياً؛ PDF عبر خدمة تحليل. حد الحجم 5 ميغابايت، حد الصفوف العام 2000، وتعليمات PDF الحالية تطلب 500 فاتورة؛ لا يعد العقد باستخراج 2000 فاتورة PDF.",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParsedDocument"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FileUpload"
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "operationId": "preflightDocumentsParse",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    },
+    "/batches": {
+      "get": {
+        "operationId": "listBatches",
+        "summary": "آخر 50 دفعة للمستخدم",
+        "description": "",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createBatch",
+        "summary": "تجهيز دفعة رسائل من سجلات أو ملف",
+        "description": "لا يدعم Idempotency-Key حالياً. الصفوف بلا رقم صالح تكون skipped. المتغيرات الناقصة تُملأ بفراغ وتُذكر في missing_variables.",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "201": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateBatchResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBatchRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FileBatchUpload"
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "operationId": "preflightBatches",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    },
+    "/batches/{batchId}": {
+      "get": {
+        "operationId": "getBatch",
+        "summary": "دفعة المستخدم ورسائلها",
+        "description": "",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "sent",
+                "failed",
+                "skipped"
+              ]
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteBatch",
+        "summary": "حذف دفعة ورسائلها",
+        "description": "",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "options": {
+        "operationId": "preflightBatchesBatchid",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    },
+    "/batches/{batchId}/report": {
+      "post": {
+        "operationId": "reportResults",
+        "summary": "تسجيل تقرير نتائج من الهاتف",
+        "description": "sent تقرير إرسال أو قبول وليس إثبات وصول. لا يدعم event_id ومنع تكرار مضمون حالياً، وهما مطلوبان قبل الإطلاق.",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "options": {
+        "operationId": "preflightBatchesBatchidReport",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    },
+    "/batches/{batchId}/send": {
+      "post": {
+        "operationId": "sendViaGateway",
+        "summary": "إرسال جزء من الدفعة عبر بوابة المستخدم من الخادم",
+        "description": "مسار موجود في الشفرة وليس مسار الهاتف الأساسي المعتمد. الحجم 10–100 وافتراضي 50، retries=0–5 وافتراضي 3. يحتاج منع تكرار وحجز متزامن وموافقة المالك قبل اعتماد التشغيل.",
+        "x-implementation-status": "موجود في الشفرة؛ غير متحقق تشغيله في مهمة الوثائق",
+        "responses": {
+          "200": {
+            "description": "نجاح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "خطأ منقح بالعربية؛ راجع عقد الأخطاء في الوثيقة المصاحبة.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "options": {
+        "operationId": "preflightBatchesBatchidSend",
+        "summary": "طلب توافق CORS",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "لا محتوى. سماح GET وPOST وDELETE وOPTIONS والترويسات Content-Type وAuthorization وAccept."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "رمز دخول مستخدم صالح من هوية Lovable Cloud؛ لا مفتاح بوابة ولا مفتاح خدمة."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "unauthorized",
+                  "bad_request",
+                  "not_found",
+                  "payload_too_large",
+                  "unsupported_file",
+                  "unprocessable",
+                  "rate_limited",
+                  "ai_credits",
+                  "server_error"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {}
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "service": {
+            "type": "string",
+            "const": "hodhod-invoices"
+          },
+          "version": {
+            "type": "string",
+            "const": "v1"
+          }
+        },
+        "required": [
+          "ok",
+          "service",
+          "version"
+        ]
+      },
+      "Template": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "body",
+          "is_default",
+          "updated_at",
+          "variables"
+        ]
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "template_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "template_title": {
+            "type": "string"
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "xlsx",
+              "pdf",
+              "json"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "sending",
+              "completed"
+            ],
+            "description": "completed يعني عدم بقاء pending وليس وصول كل الرسائل."
+          },
+          "total_count": {
+            "type": "integer"
+          },
+          "ready_count": {
+            "type": "integer",
+            "description": "عدد الرسائل pending المتبقية."
+          },
+          "sent_count": {
+            "type": "integer"
+          },
+          "failed_count": {
+            "type": "integer"
+          },
+          "skipped_count": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "template_id",
+          "template_title",
+          "source_name",
+          "source_type",
+          "status",
+          "total_count",
+          "ready_count",
+          "sent_count",
+          "failed_count",
+          "skipped_count",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "recipient_name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "sent",
+              "failed",
+              "skipped"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "recipient_name",
+          "phone",
+          "email",
+          "body",
+          "variables",
+          "status",
+          "error",
+          "sent_at"
+        ]
+      },
+      "ParsedDocument": {
+        "type": "object",
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "xlsx",
+              "pdf"
+            ]
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "detected_fields": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "string"
+              },
+              "invoice_number": {
+                "type": "string"
+              },
+              "due_date": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "source_type",
+          "source_name",
+          "columns",
+          "records",
+          "count",
+          "detected_fields"
+        ]
+      },
+      "CreateBatchRequest": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source_name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "xlsx",
+              "pdf",
+              "json"
+            ],
+            "default": "json"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "minItems": 1,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "template_id",
+          "records"
+        ]
+      },
+      "CreateBatchResponse": {
+        "type": "object",
+        "properties": {
+          "batch": {
+            "$ref": "#/components/schemas/Batch"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            }
+          },
+          "missing_variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "موجودة عند إنشاء الدفعة بملف multipart فقط."
+          }
+        },
+        "required": [
+          "batch",
+          "messages",
+          "missing_variables"
+        ]
+      },
+      "ReportRequest": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "sent",
+                    "failed",
+                    "pending"
+                  ]
+                },
+                "error": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "ReportResponse": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "integer"
+          },
+          "ignored": {
+            "type": "integer"
+          },
+          "batch": {
+            "$ref": "#/components/schemas/Batch"
+          }
+        },
+        "required": [
+          "updated",
+          "ignored",
+          "batch"
+        ]
+      },
+      "SendRequest": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "connection_id"
+        ]
+      },
+      "SendResponse": {
+        "type": "object",
+        "properties": {
+          "sent": {
+            "type": "integer"
+          },
+          "failed": {
+            "type": "integer"
+          },
+          "remaining": {
+            "type": "integer"
+          },
+          "batch": {
+            "$ref": "#/components/schemas/Batch"
+          }
+        },
+        "required": [
+          "sent",
+          "failed",
+          "remaining",
+          "batch"
+        ]
+      },
+      "BatchDetail": {
+        "type": "object",
+        "properties": {
+          "batch": {
+            "$ref": "#/components/schemas/Batch"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            }
+          }
+        },
+        "required": [
+          "batch",
+          "messages"
+        ]
+      },
+      "BatchList": {
+        "type": "object",
+        "properties": {
+          "batches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            },
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "batches"
+        ]
+      },
+      "TemplateList": {
+        "type": "object",
+        "properties": {
+          "templates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Template"
+            }
+          }
+        },
+        "required": [
+          "templates"
+        ]
+      },
+      "Deleted": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ]
+      },
+      "FileUpload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "description": "CSV أو XLSX/XLS أو PDF. ملف غير فارغ، حتى 5,242,880 بايت. حد PDF الفعلي يحتاج توحيداً قبل الإطلاق."
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
+      "FileBatchUpload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "template_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "file",
+          "template_id"
+        ]
+      }
+    }
+  }
+}
